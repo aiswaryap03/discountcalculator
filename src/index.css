@@ -1,0 +1,126 @@
+/* Simple, clean styling */
+:root{
+  --bg: #c9d1c2;
+  --card: #ffffff;
+  --accent: #2563eb;
+  --muted: #6b7280;
+  --shadow: 0 6px 18px rgba(38, 70, 130, 0.08);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+* { box-sizing: border-box; }
+html,body,#root { height: 100%; margin: 0; background: var(--bg); color: #111827; }
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 16px;
+  gap: 20px;
+}
+
+.app-header {
+  text-align: center;
+  max-width: 720px;
+}
+
+main {
+  width: 100%;
+  max-width: 720px;
+}
+
+.app-footer {
+  margin-top: 20px;
+  color: var(--muted);
+}
+
+/* Card */
+.card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+/* Form layout */
+.form-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.form-row .field {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  color: var(--muted);
+}
+
+input[type="number"] {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  font-size: 1rem;
+}
+
+/* Buttons */
+.controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+button.primary {
+  background: var(--accent);
+  color: rgb(255, 255, 255);
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+button.ghost {
+  background: transparent;
+  border: 1px solid #e5e7eb;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Results */
+.results {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.result-card {
+  padding: 12px;
+  background: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid #eef2ff;
+}
+
+@media (max-width:640px) {
+  .form-row { flex-direction: column; }
+  .results { grid-template-columns: 1fr; }
+}
+/* For Chrome, Safari, Edge */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* For Firefox */
+input[type="number"] {
+  -moz-appearance: textfield;
+}
